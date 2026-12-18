@@ -1,0 +1,53 @@
+t,state,event,detail
+0.00,WAIT_READY,start,"маршрут 5 точок, допуск 0.2 м, швидкість 0.8 м/с, журнал /workspace/results/runs/T5_tol0.20_r2"
+57.90,WAIT_READY,ready,"старт (0.00, 0.00), точки: (-5.80, 1.10), (-8.20, 0.10), (-7.00, -1.40), (-5.20, -0.50), (-4.00, 0.40)"
+57.90,PREARM,state,PREARM
+58.02,SET_GUIDED,state,SET_GUIDED
+58.11,ARM,state,ARM
+58.21,TAKEOFF,state,TAKEOFF
+58.33,CLIMB,state,CLIMB до 1.5 м
+63.40,CLIMB,takeoff,висота 1.41 м
+63.40,REQUEST_PATH,state,REQUEST_PATH
+63.50,REQUEST_PATH,goal,"P1 (-5.80, 1.10)"
+63.50,WAIT_PATH,state,WAIT_PATH
+63.91,FOLLOW,state,FOLLOW шлях із 2 вершин
+63.92,FOLLOW,plan,"#1 goal: шлях знайдено, 5.905 м, 364.6 мс, 5946 клітин"
+72.00,FOLLOW,reached,"P1, відстань 0.188 м"
+72.00,SETTLE,state,SETTLE
+73.00,SETTLE,point,"P1 зафіксовано, похибка 0.070 м"
+73.00,REQUEST_PATH,state,REQUEST_PATH
+73.10,REQUEST_PATH,goal,"P2 (-8.20, 0.10)"
+73.10,WAIT_PATH,state,WAIT_PATH
+73.47,FOLLOW,state,FOLLOW шлях із 2 вершин
+73.47,FOLLOW,plan,"#2 goal: шлях знайдено, 2.663 м, 364.1 мс, 50 клітин"
+77.40,FOLLOW,reached,"P2, відстань 0.195 м"
+77.40,SETTLE,state,SETTLE
+78.40,SETTLE,point,"P2 зафіксовано, похибка 0.069 м"
+78.40,REQUEST_PATH,state,REQUEST_PATH
+78.50,REQUEST_PATH,goal,"P3 (-7.00, -1.40)"
+78.50,WAIT_PATH,state,WAIT_PATH
+79.02,FOLLOW,state,FOLLOW шлях із 2 вершин
+79.03,FOLLOW,plan,"#3 goal: шлях знайдено, 1.904 м, 389.2 мс, 31 клітин"
+82.20,FOLLOW,reached,"P3, відстань 0.179 м"
+82.20,SETTLE,state,SETTLE
+83.20,SETTLE,point,"P3 зафіксовано, похибка 0.094 м"
+83.20,REQUEST_PATH,state,REQUEST_PATH
+83.30,REQUEST_PATH,goal,"P4 (-5.20, -0.50)"
+83.30,WAIT_PATH,state,WAIT_PATH
+83.69,FOLLOW,state,FOLLOW шлях із 2 вершин
+83.70,FOLLOW,plan,"#4 goal: шлях знайдено, 2.025 м, 381.6 мс, 38 клітин"
+86.90,FOLLOW,reached,"P4, відстань 0.195 м"
+86.90,SETTLE,state,SETTLE
+87.90,SETTLE,point,"P4 зафіксовано, похибка 0.105 м"
+87.90,REQUEST_PATH,state,REQUEST_PATH
+88.00,REQUEST_PATH,goal,"P5 (-4.00, 0.40)"
+88.00,WAIT_PATH,state,WAIT_PATH
+88.53,FOLLOW,state,FOLLOW шлях із 2 вершин
+88.54,FOLLOW,plan,"#5 goal: шлях знайдено, 1.6 м, 414.3 мс, 27 клітин"
+91.10,FOLLOW,reached,"P5, відстань 0.185 м"
+91.10,SETTLE,state,SETTLE
+92.10,SETTLE,point,"P5 зафіксовано, похибка 0.140 м"
+92.10,LAND,state,LAND маршрут пройдено
+92.21,WAIT_LANDED,state,WAIT_LANDED
+97.20,WAIT_LANDED,landed,посадку виконано
+97.20,DONE,state,DONE успішно

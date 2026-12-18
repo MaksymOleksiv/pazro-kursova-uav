@@ -1,0 +1,42 @@
+# Параметри курсового проєкту, варіант 12 (маршрут R12, алгоритм C — Weighted A*).
+# Для експериментів змінюється лише досліджуваний параметр — tolerance.
+planner_node:
+  ros__parameters:
+    use_sim_time: true
+    algorithm: "C"              # Додаток В: A, B, C (Weighted A*, w=1.5), D
+    safety_margin: 0.6          # базовий безпечний відступ, м
+    unknown_cost: 2.0           # множник вартості кроку в невідому клітину
+    occupied_threshold: 50      # значення OccupancyGrid, з якого клітина зайнята
+    smoothing_iterations: -1    # -1 — до припинення змін (базовий), 0 — вимкнено, 1 — одна ітерація
+    map_margin: 1.0             # запас при розширенні карти невідомими клітинами, м
+    check_period: 1.0           # як часто перевіряти шлях на новій карті, с
+    check_margin_ratio: 0.75    # шлях перекрито, якщо перешкода ближче 0.75 · відступу
+    use_scan_layer: true        # накладати останній скан LiDAR на карту SLAM
+    scan_max_range: 5.0         # м, дальші точки скану не накладаються
+
+mission_node:
+  ros__parameters:
+    use_sim_time: true
+    route_offsets: [5.8, -1.1, 8.2, -0.1, 7.0, 1.4, 5.2, 0.5, 4.0, -0.4]  # R12, (Δx, Δy) пари
+    offset_sign: -1.0           # x = x0 − Δx, y = y0 − Δy — формули (3)–(4) методички
+    takeoff_altitude: 1.5       # м
+    tolerance: 0.20             # допустима помилка досягнення точки, м (досліджуваний параметр)
+    max_speed: 0.8              # базова гранична швидкість, м/с
+    min_speed: 0.1
+    gain: 0.8                   # v = gain · d
+    switch_radius: 0.15         # перехід до наступної вершини шляху, м (менше — менше зрізання кутів біля перешкод)
+    altitude_gain: 0.5
+    max_vertical_speed: 0.3
+    obstacle_stop_distance: 0.7 # зупинка, якщо LiDAR бачить перешкоду ближче (діапазон LiDAR від 0.5 м)
+    obstacle_sector_deg: 30.0   # півширина сектора в напрямку руху
+    point_settle_time: 1.0      # зупинка в точці перед фіксацією похибки, с
+    control_rate: 10.0          # частота команд швидкості, Гц
+    ready_timeout: 120.0
+    takeoff_timeout: 60.0
+    plan_timeout: 20.0
+    hold_timeout: 20.0
+    waypoint_timeout: 150.0
+    mission_timeout: 900.0
+    odometry_timeout: 1.0
+    scan_timeout: 1.0
+    results_dir: "/workspace/results/runs"

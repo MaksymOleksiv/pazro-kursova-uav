@@ -1,0 +1,35 @@
+T1. Перевірка системи, 2026-12-18 13:40:27
+
+Вузли:
+  /ap_v1
+  /relay
+  /robot_state_publisher
+  /ros_gz_bridge
+  /slam_toolbox
+  /transform_listener_impl_55555589a8b0
+
+[OK]   вузол /ap_v1
+[OK]   вузол /slam_toolbox
+[OK]   вузол /ros_gz_bridge
+[OK]   вузол /robot_state_publisher
+[OK]   тема /ap/v1/status надходить
+[OK]   тема /odometry надходить
+[OK]   тема /scan надходить
+[OK]   тема /map надходить
+[OK]   тема /tf надходить
+[OK]   тема /clock надходить
+[OK]   сервіс /ap/v1/prearm_check
+[OK]   сервіс /ap/v1/mode_switch
+[OK]   сервіс /ap/v1/arm_motors
+[OK]   сервіс /ap/v1/experimental/takeoff
+[OK]   TF map → base_link
+[OK]   TF base_link → base_scan
+[OK]   pre-arm check пройдено
+
+Частота /scan:
+  average rate: 13.209
+Частота /odometry:
+  average rate: 40.967
+
+Результат: 17 перевірок пройдено, 0 не пройдено
+Система готова до виконання місії

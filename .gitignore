@@ -1,0 +1,30 @@
+# артефакти складання colcon
+ros_ws/build/
+ros_ws/install/
+ros_ws/log/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+
+# журнали запусків (результати експериментів у CSV зберігаються в results/)
+logs/
+
+# службові файли ArduPilot SITL (eeprom, tlog, dataflash)
+.sitl/
+
+# бібліотеки ROS для підказок редактора (scripts/setup_editor.sh)
+.ros_python/
+pyrightconfig.json
+
+.venv/
+.DS_Store
+
+# відео польоту (scripts/record_video.sh) — великий бінарний файл, у репозиторій не додаємо
+results/*.mp4
+results/video_runs/
+
+# синтезоване озвучення відтворюється з presentation/tts_text.py
+presentation/audio/
+# власні записи голосу
+presentation/voice/
